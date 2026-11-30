@@ -1,0 +1,22 @@
+
+*{
+    margin: 0;
+    box-sizing: border-box;
+    top: 0;
+    font-family: sans-serif;
+}
+
+.body{
+    background-color: black;
+}
+
+.lista_de_contactos{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: black;
+    color: white;
+    padding: 20px;
+    margin-left: 10px;
+    border-radius: 20px solid;
+}

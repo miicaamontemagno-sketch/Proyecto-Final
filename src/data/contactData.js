@@ -1,4 +1,7 @@
+
+
 export const initialContactState = [
+    
     {
         nombre: 'Pepe',
         id: 1,

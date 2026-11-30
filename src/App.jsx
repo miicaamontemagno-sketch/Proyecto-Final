@@ -6,10 +6,12 @@ import RegisterScreen from './Screens/RegisterScreen'
 import NotFoundScreen from './Screens/NotFoundScreen'
 import ContactDetailScreen from './Screens/ContactDetailScreen'
 import { ContactDetailContextProvider } from './Context/ContactDetailContext'
+import './App.css'
 
-export default function App() {
+export default function App () {
   return (
-    <Routes>
+    <div ClassName = "lista_de_contactos">
+      <Routes>
       
       <Route 
         path='/' 
@@ -28,10 +30,13 @@ export default function App() {
         element={<RegisterScreen/>}
       />
 
-      <Route element={<ContactDetailContextProvider/>}>
+      <Route 
+      
+      element={<ContactDetailContextProvider/>}
+      >
 
         <Route 
-          path='/contact/:contact_id'
+          path='/contact/:contact_id/profile'
           element={<ContactDetailScreen/>}
         />
         <Route 
@@ -48,5 +53,6 @@ export default function App() {
       />
       
     </Routes>
+    </div>
   )
 }
