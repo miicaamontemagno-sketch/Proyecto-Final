@@ -10,7 +10,7 @@ import './App.css'
 
 export default function App () {
   return (
-    <div ClassName = "lista_de_contactos">
+    <div className = "lista_de_contactos">
       <Routes>
       
       <Route 
@@ -36,7 +36,7 @@ export default function App () {
       >
 
         <Route 
-          path='/contact/:contact_id/profile'
+          path='/contact/:contact_id/'
           element={<ContactDetailScreen/>}
         />
         <Route 

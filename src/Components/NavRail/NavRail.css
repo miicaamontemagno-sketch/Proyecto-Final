@@ -1,0 +1,145 @@
+/* Barra lateral de navegación con iconos (estilo WhatsApp Web) */
+
+.nav-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 100vh;
+  padding: 12px 0;
+  background: var(--wa-panel);
+  border-right: 1px solid var(--wa-border);
+  color: var(--wa-text-muted);
+  font-family: var(--wa-font);
+  z-index: 2;
+}
+
+.nav-rail__profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--wa-panel-alt);
+  color: var(--wa-text-muted);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: filter 0.15s ease;
+}
+
+.nav-rail__profile:hover {
+  filter: brightness(1.15);
+}
+
+.nav-rail__profile span {
+  color: var(--wa-text);
+}
+
+.nav-rail__profile svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-rail__items,
+.nav-rail__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.nav-rail__bottom {
+  margin-top: auto;
+}
+
+.nav-rail__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--wa-text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-rail__item svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-rail__item:hover {
+  background: var(--wa-panel-alt);
+  color: var(--wa-text);
+}
+
+.nav-rail__item:focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 2px;
+}
+
+/* Sección activa: fondo resaltado, icono verde y barra a la izquierda */
+.nav-rail__item--active {
+  background: var(--wa-panel-alt);
+  color: var(--wa-accent);
+}
+
+.nav-rail__item--active::before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 22px;
+  border-radius: 0 3px 3px 0;
+  background: var(--wa-accent);
+}
+
+/* Tooltip con el nombre de la sección */
+.nav-rail__item::after {
+  content: attr(aria-label);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #233138;
+  color: var(--wa-text);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+.nav-rail__item:hover::after,
+.nav-rail__item:focus-visible::after {
+  opacity: 1;
+}
+
+/* En mobile se oculta, igual que en WhatsApp Web */
+@media (max-width: 768px) {
+  .nav-rail {
+    display: none;
+  }
+}

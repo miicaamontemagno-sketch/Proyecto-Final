@@ -1,0 +1,74 @@
+/* Pantalla principal: sidebar + panel de conversación */
+.home {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--wa-bg);
+  color: var(--wa-text);
+}
+
+/* Panel vacío estilo WhatsApp Web (sin conversación seleccionada) */
+.home__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+  background: var(--wa-panel);
+  text-align: center;
+}
+
+.home__panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--wa-border);
+}
+
+.home__panel-logo {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 24px;
+  opacity: 0.9;
+}
+
+.home__panel h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--wa-text);
+}
+
+.home__panel p {
+  max-width: 460px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--wa-text-muted);
+}
+
+.home__panel .home__panel-note {
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.home__panel .home__panel-session {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--wa-accent);
+}
+
+/* En pantallas chicas el sidebar ocupa todo (ver Sidebar.css) */
+@media (max-width: 768px) {
+  .home__panel {
+    display: none;
+  }
+}

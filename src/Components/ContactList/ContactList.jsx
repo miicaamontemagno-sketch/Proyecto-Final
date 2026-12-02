@@ -2,32 +2,43 @@ import React, { useContext } from 'react'
 import { ContactContext } from '../../Context/ContactContext'
 import { Link } from 'react-router'
 
-export default function ContactList() {
+//Normaliza el texto para que la busqueda ignore mayusculas y acentos
+function normalizar(texto) {
+    return texto
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+}
 
-    /* 
-    Cuando consumimos el contexto mediante useContext(Context)
-    la funcion nos retornara el "value" prop del <Context.Provider></.Provider>
+export default function ContactList({ searchTerm = '' }) {
 
-    En este caso result es igual a providerValues en ContactContext
-    */
     //Consumimos el estado global de ContactContext
     const result = useContext(ContactContext)
 
     //Utilizamos especificamente la lista de contactos
     const contacts = result.contacts
 
-
     //Si la lista de contactos esta vacia dar x mensaje
     if(contacts.length === 0){
         return <span>No hay contactos agregados</span>
     }
 
-    //SINO
+    //Filtramos por nombre segun lo escrito en el buscador
+    const termino = normalizar(searchTerm.trim())
+    const filteredContacts = termino
+        ? contacts.filter((contact) => normalizar(contact.nombre).includes(termino))
+        : contacts
+
+    //Si el buscador no encuentra coincidencias
+    if(filteredContacts.length === 0){
+        return <span>No se encontraron contactos</span>
+    }
+
     //Generamos una lista de contactos JSX (tarjetas)
     const contactListJSX = []
 
-    //Por cada contacto vamos llenando la lista de tarjetas 
-    for(const contact of contacts){
+    //Por cada contacto vamos llenando la lista de tarjetas
+    for(const contact of filteredContacts){
         let ultimo_mensaje = contact.mensajes[contact.mensajes.length - 1].contenido
         contactListJSX.push(
             //Usamos el id del contacto como clave unica de cada tarjeta (React pide esto)
@@ -40,7 +51,7 @@ export default function ContactList() {
     }
     //Renderizamos
     return (
-        <div>
+        <div className="contact-list">
             {contactListJSX}
         </div>
     )

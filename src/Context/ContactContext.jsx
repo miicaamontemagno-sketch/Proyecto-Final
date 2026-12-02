@@ -23,10 +23,26 @@ export function ContactContextProvider(props) {
         return null
     }
 
+    //Agrega un mensaje a la conversacion del contacto y actualiza la lista
+    function sendMessage(contact_id, mensaje){
+        setContacts((prevContacts) =>
+            prevContacts.map((contact) =>
+                Number(contact.id) === Number(contact_id)
+                    ? {
+                        ...contact,
+                        ultima_conexion: 'Ahora',
+                        mensajes: [...contact.mensajes, mensaje]
+                    }
+                    : contact
+            )
+        )
+    }
+
     //Este providerValues es el objeto que retorna mi contexto cuando se lo quiera consumir
     const providerValues = {
         contacts: contacts,
-        getContactById: getContactById
+        getContactById: getContactById,
+        sendMessage: sendMessage
     }
     return (
         <ContactContext.Provider
