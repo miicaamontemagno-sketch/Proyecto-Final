@@ -43,6 +43,23 @@
   color: var(--wa-text-muted);
 }
 
+/* Credenciales de la cuenta de prueba */
+.auth__demo {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 168, 132, 0.35);
+  border-radius: 8px;
+  background: rgba(0, 168, 132, 0.1);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--wa-text-muted);
+}
+
+.auth__demo strong {
+  color: var(--wa-text);
+  font-weight: 600;
+}
+
 .auth__field {
   display: flex;
   flex-direction: column;
@@ -86,6 +103,13 @@
 
 .auth__field input[aria-invalid="true"]:focus {
   box-shadow: 0 0 0 2px rgba(241, 92, 109, 0.25);
+}
+
+/* Texto de ayuda con las condiciones de email y contraseña */
+.auth__hint {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--wa-text-muted);
 }
 
 .auth__error {

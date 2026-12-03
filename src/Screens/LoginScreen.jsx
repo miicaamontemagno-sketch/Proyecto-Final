@@ -70,6 +70,11 @@ export function LoginScreen() {
                         Ingresá con tu email y contraseña para usar WhatsApp Web.
                     </p>
 
+                    <p className="auth__demo">
+                        Cuenta de prueba: <strong>demo@whatsapp.com</strong> ·
+                        Contraseña: <strong>123456</strong>
+                    </p>
+
                     {errors.general && (
                         <p className="auth__alert" role="alert">
                             {errors.general}
@@ -87,8 +92,15 @@ export function LoginScreen() {
                             placeholder="juan@ejemplo.com"
                             autoComplete="email"
                             aria-invalid={Boolean(errors.email)}
-                            aria-describedby={errors.email ? 'email-error' : undefined}
+                            aria-describedby={
+                                errors.email
+                                    ? 'login-email-hint email-error'
+                                    : 'login-email-hint'
+                            }
                         />
+                        <span className="auth__hint" id="login-email-hint">
+                            El email debe tener el formato nombre@dominio.com.
+                        </span>
                         {errors.email && (
                             <span className="auth__error" id="email-error" role="alert">
                                 {errors.email}
@@ -104,11 +116,18 @@ export function LoginScreen() {
                             type="password"
                             value={form.password}
                             onChange={handleChange}
-                            placeholder="Tu contraseña"
+                            placeholder="Mínimo 6 caracteres"
                             autoComplete="current-password"
                             aria-invalid={Boolean(errors.password)}
-                            aria-describedby={errors.password ? 'password-error' : undefined}
+                            aria-describedby={
+                                errors.password
+                                    ? 'login-password-hint password-error'
+                                    : 'login-password-hint'
+                            }
                         />
+                        <span className="auth__hint" id="login-password-hint">
+                            La contraseña debe tener al menos 6 caracteres.
+                        </span>
                         {errors.password && (
                             <span className="auth__error" id="password-error" role="alert">
                                 {errors.password}

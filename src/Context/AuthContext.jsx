@@ -1,14 +1,50 @@
-import { createContext, useState } from "react"
+import { createContext, useEffect, useState } from "react"
 
 //Contexto de autenticacion: usuario logueado y cuentas registradas
 export const AuthContext = createContext()
+
+//Clave donde se guardan las cuentas para que no se pierdan al recargar
+const STORAGE_KEY = "whatsapp-web-cuentas"
+
+//Cuenta de prueba para poder entrar sin registrarse
+const DEMO_USER = {
+    id: 1,
+    nombre: "Usuario Demo",
+    email: "demo@whatsapp.com",
+    telefono: "1123456789",
+    password: "123456"
+}
+
+//Lee las cuentas guardadas y asegura que siempre exista la cuenta demo
+function cargarUsuarios() {
+    try {
+        const guardados = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
+        const lista = Array.isArray(guardados) ? guardados : []
+        const sinDemo = lista.filter(
+            (cuenta) => cuenta && cuenta.email !== DEMO_USER.email
+        )
+
+        return [DEMO_USER, ...sinDemo]
+    } catch {
+        return [DEMO_USER]
+    }
+}
 
 export function AuthContextProvider({ children }) {
     //Usuario con sesion activa (null si no hay sesion)
     const [user, setUser] = useState(null)
 
-    //Cuentas registradas (en memoria, sin backend)
-    const [registeredUsers, setRegisteredUsers] = useState([])
+    //Cuentas registradas: se recuperan de localStorage al iniciar
+    const [registeredUsers, setRegisteredUsers] = useState(cargarUsuarios)
+
+    //Guarda las cuentas cada vez que se registra una nueva
+    useEffect(() => {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(registeredUsers))
+        } catch {
+            //Si el navegador no permite localStorage, seguimos en memoria
+        }
+    }, [registeredUsers])
 
     //Registra una cuenta nueva
     function register({ nombre, email, telefono, password }) {
@@ -38,11 +74,18 @@ export function AuthContextProvider({ children }) {
         const emailNormalizado = email.trim().toLowerCase()
 
         const cuenta = registeredUsers.find(
-            (cuenta) =>
-                cuenta.email === emailNormalizado && cuenta.password === password
+            (cuenta) => cuenta.email === emailNormalizado
         )
+
         if (!cuenta) {
-            return { ok: false, error: "Email o contraseña incorrectos." }
+            return {
+                ok: false,
+                error: "No existe una cuenta con ese email. Registrate primero."
+            }
+        }
+
+        if (cuenta.password !== password) {
+            return { ok: false, error: "La contraseña es incorrecta." }
         }
 
         setUser({

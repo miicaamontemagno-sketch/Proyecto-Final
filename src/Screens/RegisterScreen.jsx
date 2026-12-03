@@ -135,8 +135,15 @@ export default function RegisterScreen() {
                             placeholder="juan@ejemplo.com"
                             autoComplete="email"
                             aria-invalid={Boolean(errors.email)}
-                            aria-describedby={errors.email ? 'email-error' : undefined}
+                            aria-describedby={
+                                errors.email
+                                    ? 'register-email-hint email-error'
+                                    : 'register-email-hint'
+                            }
                         />
+                        <span className="auth__hint" id="register-email-hint">
+                            El email debe tener el formato nombre@dominio.com.
+                        </span>
                         {errors.email && (
                             <span className="auth__error" id="email-error" role="alert">
                                 {errors.email}
@@ -175,8 +182,15 @@ export default function RegisterScreen() {
                             placeholder="Mínimo 6 caracteres"
                             autoComplete="new-password"
                             aria-invalid={Boolean(errors.password)}
-                            aria-describedby={errors.password ? 'password-error' : undefined}
+                            aria-describedby={
+                                errors.password
+                                    ? 'register-password-hint password-error'
+                                    : 'register-password-hint'
+                            }
                         />
+                        <span className="auth__hint" id="register-password-hint">
+                            La contraseña debe tener al menos 6 caracteres.
+                        </span>
                         {errors.password && (
                             <span className="auth__error" id="password-error" role="alert">
                                 {errors.password}
