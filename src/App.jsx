@@ -13,10 +13,9 @@ export default function App () {
     <div className = "lista_de_contactos">
       <Routes>
       
-      {/* La primera pantalla que se muestra es el login */}
       <Route 
         path='/' 
-        element={<Navigate to='/login' replace />}
+        element={<Navigate to='/register' replace />}
       />
       <Route 
         path='/home' 
