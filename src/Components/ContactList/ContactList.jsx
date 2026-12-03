@@ -1,8 +1,8 @@
 import React, { useContext } from 'react'
 import { ContactContext } from '../../Context/ContactContext'
 import { Link } from 'react-router'
+import { filtrarContactos } from '../ChatFilters/filtros'
 
-//Normaliza el texto para que la busqueda ignore mayusculas y acentos
 function normalizar(texto) {
     return texto
         .normalize('NFD')
@@ -10,38 +10,36 @@ function normalizar(texto) {
         .toLowerCase()
 }
 
-export default function ContactList({ searchTerm = '' }) {
+export default function ContactList({ searchTerm = '', filtro = 'todos' }) {
 
-    //Consumimos el estado global de ContactContext
     const result = useContext(ContactContext)
 
-    //Utilizamos especificamente la lista de contactos
     const contacts = result.contacts
 
-    //Si la lista de contactos esta vacia dar x mensaje
     if(contacts.length === 0){
         return <span>No hay contactos agregados</span>
     }
 
-    //Filtramos por nombre segun lo escrito en el buscador
+    const contactsByFilter = filtrarContactos(contacts, filtro)
+
+    if(contactsByFilter.length === 0){
+        return <span>No hay chats en este filtro</span>
+    }
+
     const termino = normalizar(searchTerm.trim())
     const filteredContacts = termino
-        ? contacts.filter((contact) => normalizar(contact.nombre).includes(termino))
-        : contacts
+        ? contactsByFilter.filter((contact) => normalizar(contact.nombre).includes(termino))
+        : contactsByFilter
 
-    //Si el buscador no encuentra coincidencias
     if(filteredContacts.length === 0){
         return <span>No se encontraron contactos</span>
     }
 
-    //Generamos una lista de contactos JSX (tarjetas)
     const contactListJSX = []
 
-    //Por cada contacto vamos llenando la lista de tarjetas
     for(const contact of filteredContacts){
         let ultimo_mensaje = contact.mensajes[contact.mensajes.length - 1].contenido
         contactListJSX.push(
-            //Usamos el id del contacto como clave unica de cada tarjeta (React pide esto)
             <Link key={contact.id} to={'/contact/' + contact.id} >
                 <h2>{contact.nombre}</h2>
                 <p>{ultimo_mensaje}</p>
@@ -49,7 +47,6 @@ export default function ContactList({ searchTerm = '' }) {
             </Link>
         )
     }
-    //Renderizamos
     return (
         <div className="contact-list">
             {contactListJSX}

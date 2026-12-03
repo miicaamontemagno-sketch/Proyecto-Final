@@ -1,4 +1,3 @@
-/* Barra lateral de navegación con iconos (estilo WhatsApp Web) */
 
 .nav-rail {
   display: flex;
@@ -8,6 +7,7 @@
   flex: 0 0 auto;
   width: 64px;
   height: 100vh;
+  height: 100dvh;
   padding: 12px 0;
   background: var(--wa-panel);
   border-right: 1px solid var(--wa-border);
@@ -93,7 +93,6 @@
   outline-offset: 2px;
 }
 
-/* Sección activa: fondo resaltado, icono verde y barra a la izquierda */
 .nav-rail__item--active {
   background: var(--wa-panel-alt);
   color: var(--wa-accent);
@@ -111,7 +110,6 @@
   background: var(--wa-accent);
 }
 
-/* Tooltip con el nombre de la sección */
 .nav-rail__item::after {
   content: attr(aria-label);
   position: absolute;
@@ -137,7 +135,6 @@
   opacity: 1;
 }
 
-/* En mobile se oculta, igual que en WhatsApp Web */
 @media (max-width: 768px) {
   .nav-rail {
     display: none;

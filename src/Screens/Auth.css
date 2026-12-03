@@ -175,7 +175,30 @@
 }
 
 @media (max-width: 480px) {
+  .auth__main {
+    padding: 24px 12px;
+  }
+
   .auth__card {
     padding: 20px;
+  }
+}
+
+/* Ajustes para celulares chicos (320px) */
+@media (max-width: 360px) {
+  .auth__main {
+    padding: 16px 10px;
+  }
+
+  .auth__card {
+    padding: 16px;
+  }
+
+  .auth__card h1 {
+    font-size: 20px;
+  }
+
+  .auth__subtitle {
+    font-size: 13px;
   }
 }

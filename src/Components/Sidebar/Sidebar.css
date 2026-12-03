@@ -1,10 +1,11 @@
-/* Panel lateral estilo WhatsApp Web */
 
 .sidebar {
   display: flex;
   flex-direction: column;
   width: clamp(300px, 30vw, 420px);
+  min-width: 0;
   height: 100vh;
+  height: 100dvh;
   background: var(--wa-bg);
   color: var(--wa-text);
   border-right: 1px solid var(--wa-border);
@@ -19,7 +20,6 @@
   min-height: 0;
 }
 
-/* Cabecera "WhatsApp Web" */
 .sidebar h1 {
   display: flex;
   align-items: center;
@@ -36,7 +36,6 @@
   user-select: none;
 }
 
-/* Logo de WhatsApp en la cabecera */
 .sidebar__logo {
   flex: 0 0 auto;
   width: 30px;
@@ -45,15 +44,13 @@
   display: block;
 }
 
-/* Buscador de contactos */
 .sidebar__search {
   position: relative;
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  padding: 8px 12px;
+  padding: 8px 12px 4px;
   background: var(--wa-bg);
-  border-bottom: 1px solid var(--wa-border);
 }
 
 .sidebar__search svg {
@@ -91,7 +88,6 @@
   cursor: pointer;
 }
 
-/* Contenedor de la lista de contactos */
 .contact-list {
   display: flex;
   flex-direction: column;
@@ -115,7 +111,6 @@
   background: transparent;
 }
 
-/* Mensaje cuando no hay contactos */
 .sidebar > aside > span,
 .contact-list > span {
   padding: 16px;
@@ -123,7 +118,6 @@
   color: var(--wa-text-muted);
 }
 
-/* Filas de contacto */
 .sidebar a {
   position: relative;
   display: block;
@@ -186,5 +180,32 @@
   .sidebar {
     width: 100%;
     border-right: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .sidebar h1 {
+    padding: 0 12px;
+  }
+
+  .sidebar__search {
+    padding: 8px 10px 4px;
+  }
+
+  .sidebar__search svg {
+    left: 22px;
+  }
+
+  .sidebar a {
+    padding: 12px;
+  }
+
+  .sidebar a h2,
+  .sidebar a p {
+    padding-right: 56px;
+  }
+
+  .sidebar a > div {
+    right: 12px;
   }
 }

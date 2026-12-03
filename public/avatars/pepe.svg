@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Foto de perfil de Pepe">
+  <defs>
+    <linearGradient id="fondo-pepe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e" />
+      <stop offset="1" stop-color="#0b3d3a" />
+    </linearGradient>
+    <clipPath id="recorte-pepe">
+      <circle cx="100" cy="100" r="100" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#recorte-pepe)">
+    <rect width="200" height="200" fill="url(#fondo-pepe)" />
+    <circle cx="100" cy="126" r="78" fill="#134e4a" opacity="0.55" />
+
+    <!-- Cuerpo -->
+    <path d="M24 200c0-42 34-72 76-72s76 30 76 72z" fill="#14b8a6" />
+    <path d="M24 200c0-42 34-72 76-72s76 30 76 72z" fill="#0d9488" opacity="0.55" />
+    <path d="M84 126h32v22c0 8-32 8-32 0z" fill="#e3ad89" />
+
+    <!-- Cara -->
+    <circle cx="100" cy="88" r="42" fill="#f1c7a5" />
+
+    <!-- Pelo -->
+    <path d="M58 88c0-31 19-50 42-50s42 19 42 50c0-13-8-23-18-26-5 12-30 15-48 7-8 5-14 11-18 19z" fill="#2a1f1a" />
+
+    <!-- Ojos y boca -->
+    <circle cx="86" cy="88" r="4.5" fill="#2a1f1a" />
+    <circle cx="114" cy="88" r="4.5" fill="#2a1f1a" />
+    <path d="M88 105c8 6 16 6 24 0" fill="none" stroke="#b46b55" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Cuello -->
+    <path d="M80 126c8 5 32 5 40 0" fill="none" stroke="#e3ad89" stroke-width="5" stroke-linecap="round" />
+  </g>
+</svg>

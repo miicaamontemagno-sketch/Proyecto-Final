@@ -1,14 +1,11 @@
-import { createContext, useState } from "react"
+import { createContext, useCallback, useState } from "react"
 import { initialContactState } from "../data/contactData"
 import { useParams } from "react-router"
 
-//Creamos el contexto
 export const ContactContext = createContext()
 
 
-//Este contexto provee la lista de contactos
 
-//Creamos el componente proveedor de contexto
 export function ContactContextProvider(props) {
     console.log("Contexto de contactos general activado")
     const [contacts, setContacts] = useState(initialContactState)
@@ -23,7 +20,6 @@ export function ContactContextProvider(props) {
         return null
     }
 
-    //Agrega un mensaje a la conversacion del contacto y actualiza la lista
     function sendMessage(contact_id, mensaje){
         setContacts((prevContacts) =>
             prevContacts.map((contact) =>
@@ -38,11 +34,21 @@ export function ContactContextProvider(props) {
         )
     }
 
-    //Este providerValues es el objeto que retorna mi contexto cuando se lo quiera consumir
+    const markAsRead = useCallback((contact_id) => {
+        setContacts((prevContacts) =>
+            prevContacts.map((contact) =>
+                Number(contact.id) === Number(contact_id) && contact.no_leido
+                    ? { ...contact, no_leido: false }
+                    : contact
+            )
+        )
+    }, [])
+
     const providerValues = {
         contacts: contacts,
         getContactById: getContactById,
-        sendMessage: sendMessage
+        sendMessage: sendMessage,
+        markAsRead: markAsRead
     }
     return (
         <ContactContext.Provider

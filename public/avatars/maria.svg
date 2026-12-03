@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Foto de perfil de Maria">
+  <defs>
+    <linearGradient id="fondo-maria" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed" />
+      <stop offset="1" stop-color="#3b0764" />
+    </linearGradient>
+    <clipPath id="recorte-maria">
+      <circle cx="100" cy="100" r="100" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#recorte-maria)">
+    <rect width="200" height="200" fill="url(#fondo-maria)" />
+    <circle cx="100" cy="128" r="80" fill="#4c1d95" opacity="0.5" />
+
+    <!-- Pelo largo detrás -->
+    <path d="M44 108c0-42 25-68 56-68s56 26 56 68v74c-11 9-24 14-36 14l-5-66H85l-5 66c-12 0-25-5-36-14z" fill="#5b3a29" />
+
+    <!-- Cuerpo -->
+    <path d="M24 200c0-42 34-72 76-72s76 30 76 72z" fill="#ec4899" />
+    <path d="M24 200c0-42 34-72 76-72s76 30 76 72z" fill="#db2777" opacity="0.55" />
+    <path d="M85 128h30v22c0 8-30 8-30 0z" fill="#eab08e" />
+
+    <!-- Cara -->
+    <circle cx="100" cy="90" r="40" fill="#f3c9a8" />
+
+    <!-- Pelo delantero -->
+    <path d="M60 88c0-30 18-48 40-48s40 18 40 48c-4-12-10-20-18-24-8 8-30 12-46 5-8 4-13 10-16 19z" fill="#5b3a29" />
+    <path d="M58 90c-2 22 2 38 10 50-14-6-20-24-18-48z" fill="#5b3a29" />
+    <path d="M142 90c2 22-2 38-10 50 14-6 20-24 18-48z" fill="#5b3a29" />
+
+    <!-- Ojos y boca -->
+    <circle cx="86" cy="90" r="4.5" fill="#3b241d" />
+    <circle cx="114" cy="90" r="4.5" fill="#3b241d" />
+    <path d="M88 107c8 7 16 7 24 0" fill="none" stroke="#b46b55" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Cuello -->
+    <path d="M82 128c7 5 29 5 36 0" fill="none" stroke="#eab08e" stroke-width="5" stroke-linecap="round" />
+  </g>
+</svg>

@@ -1,7 +1,9 @@
 .lista_de_contactos {
   display: flex;
   flex-direction: column;
+  min-height: 0;
   height: 100vh;
+  height: 100dvh;
   background: #0b141a;
   color: white;
 }
