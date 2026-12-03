@@ -1,5 +1,5 @@
 import React from 'react'
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import HomeScreen from './Screens/HomeScreen'
 import {LoginScreen} from './Screens/LoginScreen'
 import RegisterScreen from './Screens/RegisterScreen'
@@ -13,9 +13,10 @@ export default function App () {
     <div className = "lista_de_contactos">
       <Routes>
       
+      {/* La primera pantalla que se muestra es el login */}
       <Route 
         path='/' 
-        element={<HomeScreen/>}
+        element={<Navigate to='/login' replace />}
       />
       <Route 
         path='/home' 
