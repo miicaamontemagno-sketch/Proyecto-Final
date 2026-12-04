@@ -2,7 +2,6 @@ import { useContext, useState } from "react"
 import { AuthContext } from "../../Context/AuthContext"
 import "./NavRail.css"
 
-//Envoltorio comun para los iconos SVG (Lucide, licencia ISC)
 function Icon({ children }) {
   return (
     <svg
@@ -19,7 +18,6 @@ function Icon({ children }) {
   )
 }
 
-//Secciones de WhatsApp Web, una debajo de la otra
 const secciones = [
   {
     id: "chats",
@@ -93,7 +91,6 @@ export default function NavRail() {
 
   return (
     <nav className="nav-rail" aria-label="Navegación principal">
-      {/* Perfil del usuario */}
       <button
         type="button"
         className="nav-rail__profile"
@@ -110,7 +107,6 @@ export default function NavRail() {
         )}
       </button>
 
-      {/* Secciones principales */}
       <div className="nav-rail__items">
         {secciones.map((seccion) => {
           const activa = seccionActiva === seccion.id
@@ -133,7 +129,6 @@ export default function NavRail() {
         })}
       </div>
 
-      {/* Ajustes y sesión, al fondo de la barra */}
       <div className="nav-rail__bottom">
         <button
           type="button"

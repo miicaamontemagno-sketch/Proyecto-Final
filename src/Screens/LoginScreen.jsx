@@ -15,7 +15,6 @@ export function LoginScreen() {
     const [errors, setErrors] = useState({})
     const navigate = useNavigate()
 
-    //Actualiza el campo que se esta escribiendo
     const handleChange = (event) => {
         const { name, value } = event.target
         setForm((prevForm) => ({
@@ -24,7 +23,6 @@ export function LoginScreen() {
         }))
     }
 
-    //Valida los datos del formulario
     const validate = () => {
         const nextErrors = {}
 
@@ -47,14 +45,12 @@ export function LoginScreen() {
 
         if (Object.keys(validationErrors).length > 0) return
 
-        //Validamos las credenciales contra el AuthContext
         const resultado = login(form.email, form.password)
         if (!resultado.ok) {
             setErrors({ general: resultado.error })
             return
         }
 
-        //Sesion iniciada: entramos a la pantalla principal
         setForm(initialForm)
         navigate('/home')
     }
@@ -68,11 +64,6 @@ export function LoginScreen() {
                     <h1>Iniciar sesión</h1>
                     <p className="auth__subtitle">
                         Ingresá con tu email y contraseña para usar WhatsApp Web.
-                    </p>
-
-                    <p className="auth__demo">
-                        Cuenta de prueba: <strong>demo@whatsapp.com</strong> ·
-                        Contraseña: <strong>123456</strong>
                     </p>
 
                     {errors.general && (
@@ -92,15 +83,8 @@ export function LoginScreen() {
                             placeholder="juan@ejemplo.com"
                             autoComplete="email"
                             aria-invalid={Boolean(errors.email)}
-                            aria-describedby={
-                                errors.email
-                                    ? 'login-email-hint email-error'
-                                    : 'login-email-hint'
-                            }
+                            aria-describedby={errors.email ? 'email-error' : undefined}
                         />
-                        <span className="auth__hint" id="login-email-hint">
-                            El email debe tener el formato nombre@dominio.com.
-                        </span>
                         {errors.email && (
                             <span className="auth__error" id="email-error" role="alert">
                                 {errors.email}
@@ -116,18 +100,11 @@ export function LoginScreen() {
                             type="password"
                             value={form.password}
                             onChange={handleChange}
-                            placeholder="Mínimo 6 caracteres"
+                            placeholder="Tu contraseña"
                             autoComplete="current-password"
                             aria-invalid={Boolean(errors.password)}
-                            aria-describedby={
-                                errors.password
-                                    ? 'login-password-hint password-error'
-                                    : 'login-password-hint'
-                            }
+                            aria-describedby={errors.password ? 'password-error' : undefined}
                         />
-                        <span className="auth__hint" id="login-password-hint">
-                            La contraseña debe tener al menos 6 caracteres.
-                        </span>
                         {errors.password && (
                             <span className="auth__error" id="password-error" role="alert">
                                 {errors.password}

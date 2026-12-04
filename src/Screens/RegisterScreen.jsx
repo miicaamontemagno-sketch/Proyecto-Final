@@ -20,7 +20,6 @@ export default function RegisterScreen() {
     const [errors, setErrors] = useState({})
     const [success, setSuccess] = useState(false)
 
-    //Actualiza el campo que se esta escribiendo
     const handleChange = (event) => {
         const { name, value, type, checked } = event.target
         setForm((prevForm) => ({
@@ -29,7 +28,6 @@ export default function RegisterScreen() {
         }))
     }
 
-    //Valida todos los campos y devuelve los errores encontrados
     const validate = () => {
         const nextErrors = {}
 
@@ -74,7 +72,6 @@ export default function RegisterScreen() {
             return
         }
 
-        //Registramos la cuenta en el AuthContext
         const resultado = register(form)
         if (!resultado.ok) {
             setSuccess(false)
@@ -82,7 +79,6 @@ export default function RegisterScreen() {
             return
         }
 
-        //Sin backend: confirmamos el registro y limpiamos el formulario
         setSuccess(true)
         setForm(initialForm)
     }

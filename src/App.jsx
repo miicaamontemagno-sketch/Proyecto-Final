@@ -4,8 +4,6 @@ import HomeScreen from './Screens/HomeScreen'
 import {LoginScreen} from './Screens/LoginScreen'
 import RegisterScreen from './Screens/RegisterScreen'
 import NotFoundScreen from './Screens/NotFoundScreen'
-import ContactDetailScreen from './Screens/ContactDetailScreen'
-import { ContactDetailContextProvider } from './Context/ContactDetailContext'
 import './App.css'
 
 export default function App () {
@@ -31,21 +29,9 @@ export default function App () {
       />
 
       <Route 
-      
-      element={<ContactDetailContextProvider/>}
-      >
-
-        <Route 
-          path='/contact/:contact_id/'
-          element={<ContactDetailScreen/>}
-        />
-        <Route 
-          path='/contact/:contact_id/profile'
-          element={<ContactDetailScreen/>}
-        />
-
-
-      </Route>
+        path='/contact/:contact_id'
+        element={<HomeScreen/>}
+      />
       
       <Route 
         path='/*'

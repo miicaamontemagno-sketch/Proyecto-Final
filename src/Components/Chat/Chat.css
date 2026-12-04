@@ -1,4 +1,3 @@
-/* Chat estilo WhatsApp Web: lista de contactos + conversacion */
 
 .chat {
   position: relative;
@@ -12,7 +11,6 @@
   font-family: var(--wa-font);
 }
 
-/* ---------- Columna izquierda: contactos ---------- */
 
 .chat__list {
   position: relative;
@@ -46,7 +44,6 @@
   color: var(--wa-text);
 }
 
-/* Acciones del header: buscar + menu de tres puntos, al extremo derecho */
 .chat__header-actions {
   display: flex;
   align-items: center;
@@ -87,7 +84,6 @@
   outline-offset: -2px;
 }
 
-/* Buscador dentro del header */
 .chat__search {
   display: flex;
   align-items: center;
@@ -119,7 +115,6 @@
   box-shadow: inset 0 0 0 1px var(--wa-accent);
 }
 
-/* Contador de mensajes encontrados dentro del chat */
 .chat__search-count {
   display: inline-flex;
   align-items: center;
@@ -135,7 +130,6 @@
   font-weight: 600;
 }
 
-/* Menu desplegable de los tres puntos */
 .chat__menu {
   position: relative;
 }
@@ -200,7 +194,6 @@
   border-top: 1px solid var(--wa-border);
 }
 
-/* Mensaje cuando la busqueda no devuelve resultados */
 .chat__contacts-empty {
   margin: 0;
   padding: 20px 16px;
@@ -209,7 +202,6 @@
   text-align: center;
 }
 
-/* Aviso de opciones todavia no disponibles */
 .chat__toast {
   position: absolute;
   left: 50%;
@@ -294,7 +286,6 @@
   user-select: none;
 }
 
-/* Foto de perfil del contacto o del grupo */
 .chat__contact-avatar img,
 .chat__avatar img {
   display: block;
@@ -302,6 +293,23 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.chat__avatar--button {
+  padding: 0;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.chat__avatar--button:hover {
+  filter: brightness(1.12);
+}
+
+.chat__avatar--button:focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 2px;
 }
 
 .chat__contact-body {
@@ -346,7 +354,6 @@
   color: var(--wa-text-muted);
 }
 
-/* Mensaje cuando la busqueda dentro del chat no tiene resultados */
 .chat__messages-empty {
   margin: auto;
   padding: 20px;
@@ -355,7 +362,6 @@
   text-align: center;
 }
 
-/* Palabra encontrada por el buscador dentro de un mensaje */
 .chat__message mark {
   padding: 0 1px;
   border-radius: 2px;
@@ -363,9 +369,9 @@
   color: #111b21;
 }
 
-/* ---------- Columna derecha: conversacion ---------- */
 
 .chat__conversation {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -395,6 +401,33 @@
   min-width: 0;
 }
 
+.chat__header-info--button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.15s ease;
+}
+
+.chat__header-info--button:hover {
+  background: var(--wa-panel-alt);
+}
+
+.chat__header-info--button:focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 2px;
+}
+
 .chat__header-info h2,
 .chat__header-info p {
   margin: 0;
@@ -414,7 +447,6 @@
   color: var(--wa-text-muted);
 }
 
-/* Boton para volver a la lista (solo en mobile) */
 .chat__back {
   display: none;
   color: var(--wa-text-muted);
@@ -449,7 +481,6 @@
   background: transparent;
 }
 
-/* Fila del mensaje: solo la burbuja, alineada segun el autor */
 .chat__message-row {
   display: flex;
   align-items: flex-end;
@@ -500,7 +531,6 @@
   border-top-left-radius: 2px;
 }
 
-/* Remitente dentro de la burbuja: foto + nombre */
 .chat__message-sender {
   display: flex;
   align-items: center;
@@ -508,7 +538,6 @@
   margin-bottom: 4px;
 }
 
-/* En los mensajes propios, el remitente se alinea a la derecha */
 .chat__message-sender--mine {
   justify-content: flex-end;
 }
@@ -529,6 +558,23 @@
   object-fit: cover;
 }
 
+.chat__message-avatar--button {
+  padding: 0;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.chat__message-avatar--button:hover {
+  filter: brightness(1.15);
+}
+
+.chat__message-avatar--button:focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 1px;
+}
+
 .chat__sender-initial {
   display: flex;
   align-items: center;
@@ -540,7 +586,6 @@
   font-weight: 600;
 }
 
-/* Nombre de quien envia el mensaje */
 .chat__message-author {
   min-width: 0;
   overflow: hidden;
@@ -552,12 +597,10 @@
   color: var(--wa-accent);
 }
 
-/* Mejor contraste del nombre en las burbujas propias */
 .chat__message--mine .chat__message-author {
   color: #d9fdd3;
 }
 
-/* Barra de envio de mensajes estilo WhatsApp Web */
 .chat__form {
   flex: 0 0 auto;
   padding: 8px 16px 10px;
@@ -637,7 +680,6 @@
   opacity: 1;
 }
 
-/* Menu del boton "+" */
 .chat__attach {
   position: relative;
   flex: 0 0 auto;
@@ -712,28 +754,8 @@
   color: var(--wa-text-muted);
 }
 
-/* ---------- Mobile: una columna a la vez ---------- */
 
 @media (max-width: 768px) {
-  .chat__list {
-    width: 100%;
-    min-width: 0;
-    border-right: none;
-  }
-
-  /* Sin chat abierto solo se ve la lista */
-  .chat__conversation {
-    display: none;
-  }
-
-  .chat--open .chat__list {
-    display: none;
-  }
-
-  .chat--open .chat__conversation {
-    display: flex;
-  }
-
   .chat__back {
     display: inline-flex;
   }
@@ -751,7 +773,6 @@
   }
 }
 
-/* Ajustes finos para celulares chicos (320px) */
 @media (max-width: 480px) {
   .chat__header {
     gap: 8px;

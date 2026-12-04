@@ -7,6 +7,7 @@ export const initialContactState = [
         id: 1,
         ultima_conexion: 'Hoy 17:30',
         estado: 'Baila y se feliz que la vida es una.',
+        telefono: '+54 9 11 5555-0101',
         foto: '/avatars/pepe.svg',
         no_leido: true,
         mensajes: [
@@ -35,6 +36,7 @@ export const initialContactState = [
         id: 2,
         ultima_conexion: 'Hoy 14:30',
         estado: 'Siempre de dia',
+        telefono: '+54 9 11 5555-0102',
         foto: '/avatars/maria.svg',
         favorito: true,
         mensajes: [

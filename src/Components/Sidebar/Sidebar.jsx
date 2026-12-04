@@ -1,14 +1,10 @@
-import React, { useContext, useState } from 'react'
+import React, { useState } from 'react'
 import ContactList from '../ContactList/ContactList'
-import ChatFilters from '../ChatFilters/ChatFilters'
-import { ContactContext } from '../../Context/ContactContext'
 import whatsappLogo from '../../assets/whatsapp-logo.svg'
 import './Sidebar.css'
 
 export default function Sidebar() {
-  const { contacts } = useContext(ContactContext)
   const [searchTerm, setSearchTerm] = useState('')
-  const [filtroActivo, setFiltroActivo] = useState('todos')
 
   return (
     <div className="sidebar">
@@ -39,20 +35,14 @@ export default function Sidebar() {
           <input
             type="search"
             className="sidebar__search-input"
-            placeholder="Buscar un contacto"
+            placeholder="Buscar un chat o iniciar uno nuevo"
             aria-label="Buscar contacto por nombre"
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
           />
         </div>
 
-        <ChatFilters
-          value={filtroActivo}
-          onChange={setFiltroActivo}
-          contacts={contacts}
-        />
-
-        <ContactList searchTerm={searchTerm} filtro={filtroActivo} />
+        <ContactList searchTerm={searchTerm} />
       </aside>
     </div>
   )
